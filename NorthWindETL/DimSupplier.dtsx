@@ -9,10 +9,10 @@
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="16394"
-  DTS:ObjectName="Package1"
+  DTS:ObjectName="DimSupplier"
   DTS:PackageType="5"
-  DTS:VersionBuild="14"
-  DTS:VersionGUID="{AA10FCD5-FCC1-4332-A223-258EEA721C11}">
+  DTS:VersionBuild="15"
+  DTS:VersionGUID="{AB71FA15-8C2A-4430-B19C-8F45DF28330F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -976,29 +976,29 @@ WHERE CAST([rowversion] AS BIGINT) &gt; ?
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="228,42"
-          Id="Package\TRUNCATE STAGING SUPPLIER"
-          TopLeft="220,38" />
+          Size="192,42"
+          Id="Package\GET CurrentRowVersion"
+          TopLeft="237,202" />
         <NodeLayout
           Size="176,42"
           Id="Package\GET LastRowVersion"
           TopLeft="243,119" />
         <NodeLayout
-          Size="192,42"
-          Id="Package\GET CurrentRowVersion"
-          TopLeft="237,202" />
+          Size="161,42"
+          Id="Package\LOAD SUPPLIERS"
+          TopLeft="251,288" />
         <NodeLayout
           Size="186,42"
           Id="Package\MERGE DIM SUPPLIER"
           TopLeft="245,381" />
         <NodeLayout
+          Size="228,42"
+          Id="Package\TRUNCATE STAGING SUPPLIER"
+          TopLeft="220,38" />
+        <NodeLayout
           Size="195,42"
           Id="Package\UPDATE LastRowVersion"
           TopLeft="245,467" />
-        <NodeLayout
-          Size="161,42"
-          Id="Package\LOAD SUPPLIERS"
-          TopLeft="251,288" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="332.5,80">
@@ -1207,20 +1207,12 @@ WHERE CAST([rowversion] AS BIGINT) &gt; ?
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\LOAD SUPPLIERS\SRC SUPPLIERS">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\LOAD SUPPLIERS\LKP DIM SUPPLIER">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -1230,7 +1222,7 @@ WHERE CAST([rowversion] AS BIGINT) &gt; ?
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -1247,6 +1239,14 @@ WHERE CAST([rowversion] AS BIGINT) &gt; ?
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\LOAD SUPPLIERS\SRC SUPPLIERS">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

@@ -11,8 +11,8 @@
   DTS:LocaleID="16394"
   DTS:ObjectName="Master"
   DTS:PackageType="5"
-  DTS:VersionBuild="4"
-  DTS:VersionGUID="{E6DC601C-F3DA-4EC1-B326-2B127A497C1E}">
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{C4AFDD6E-159A-473C-9D74-CDB19314485C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -167,6 +167,10 @@
           Id="Package\DIMENSIONS\EXEC DimCustomer"
           TopLeft="275,59" />
         <NodeLayout
+          Size="171,42"
+          Id="Package\DIMENSIONS\EXEC DimEmployee"
+          TopLeft="265,136" />
+        <NodeLayout
           Size="161,42"
           Id="Package\DIMENSIONS\EXEC DimProduct"
           TopLeft="71,53" />
@@ -174,10 +178,6 @@
           Size="164,42"
           Id="Package\DIMENSIONS\EXEC DimSupplier"
           TopLeft="77,139" />
-        <NodeLayout
-          Size="171,42"
-          Id="Package\DIMENSIONS\EXEC DimEmployee"
-          TopLeft="265,136" />
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
