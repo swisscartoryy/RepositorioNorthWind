@@ -29,133 +29,19 @@ Elegir una de las bases de datos adjuntas
 ```mermaid
 classDiagram
     direction LR
-    class Categories {
-        int CategoryID PK
-        nvarchar CategoryName
-        nvarchar Description
-        image Picture
-        timestamp rowversion
-    }
-    class CustomerCustomerDemo {
-        nchar CustomerID PK FK
-        nchar CustomerTypeID PK FK
-        timestamp rowversion
-    }
-    class CustomerDemographics {
-        nchar CustomerTypeID PK
-        nvarchar CustomerDesc
-        timestamp rowversion
-    }
-    class Customers {
-        nchar CustomerID PK
-        nvarchar CompanyName
-        nvarchar ContactName
-        nvarchar ContactTitle
-        nvarchar Address
-        nvarchar City
-        nvarchar Region
-        nvarchar PostalCode
-        nvarchar Country
-        nvarchar Phone
-        nvarchar Fax
-        timestamp rowversion
-    }
-    class Employees {
-        int EmployeeID PK
-        nvarchar LastName
-        nvarchar FirstName
-        nvarchar Title
-        nvarchar TitleOfCourtesy
-        datetime BirthDate
-        datetime HireDate
-        nvarchar Address
-        nvarchar City
-        nvarchar Region
-        nvarchar PostalCode
-        nvarchar Country
-        nvarchar HomePhone
-        nvarchar Extension
-        image Photo
-        nvarchar Notes
-        int ReportsTo FK
-        nvarchar PhotoPath
-        timestamp rowversion
-    }
-    class EmployeeTerritories {
-        int EmployeeID PK FK
-        nvarchar TerritoryID PK FK
-        timestamp rowversion
-    }
-    class OrderDetails {
-        int OrderID PK FK
-        int ProductID PK FK
-        money UnitPrice
-        smallint Quantity
-        real Discount
-        timestamp rowversion
-    }
-    class Orders {
-        int OrderID PK
-        nchar CustomerID FK
-        int EmployeeID
-        datetime OrderDate
-        datetime RequiredDate
-        datetime ShippedDate
-        int ShipVia
-        money Freight
-        nvarchar ShipName
-        nvarchar ShipAddress
-        nvarchar ShipCity
-        nvarchar ShipRegion
-        nvarchar ShipPostalCode
-        nvarchar ShipCountry
-        timestamp rowversion
-    }
-    class Products {
-        int ProductID PK
-        nvarchar ProductName
-        int SupplierID FK
-        int CategoryID FK
-        nvarchar QuantityPerUnit
-        money UnitPrice
-        smallint UnitsInStock
-        smallint UnitsOnOrder
-        smallint ReorderLevel
-        bit Discontinued
-        timestamp rowversion
-    }
-    class Region {
-        int RegionID PK
-        nchar RegionDescription
-        timestamp rowversion
-    }
-    class Shippers {
-        int ShipperID PK
-        nvarchar CompanyName
-        nvarchar Phone
-        timestamp rowversion
-    }
-    class Suppliers {
-        int SupplierID PK
-        nvarchar CompanyName
-        nvarchar ContactName
-        nvarchar ContactTitle
-        nvarchar Address
-        nvarchar City
-        nvarchar Region
-        nvarchar PostalCode
-        nvarchar Country
-        nvarchar Phone
-        nvarchar Fax
-        nvarchar HomePage
-        timestamp rowversion
-    }
-    class Territories {
-        nvarchar TerritoryID PK
-        nchar TerritoryDescription
-        int RegionID FK
-        timestamp rowversion
-    }
+    class Categories
+    class CustomerCustomerDemo
+    class CustomerDemographics
+    class Customers
+    class Employees
+    class EmployeeTerritories
+    class OrderDetails
+    class Orders
+    class Products
+    class Region
+    class Shippers
+    class Suppliers
+    class Territories
 
     CustomerCustomerDemo --> CustomerDemographics
     CustomerCustomerDemo --> Customers
@@ -174,94 +60,12 @@ classDiagram
 ```mermaid
 classDiagram
     direction LR
-    class Fact_Sales {
-        bigint SalesKey PK
-        int DateKey FK
-        int CustomerSK FK
-        int ProductSK FK
-        int EmployeeSK FK
-        int SupplierSK FK
-        nvarchar InvoiceNumber
-        int LineNumber
-        decimal Quantity
-        decimal UnitPrice
-        decimal DiscountAmount
-        decimal GrossAmount
-        decimal NetAmount
-        decimal TaxAmount
-        decimal TotalCost
-        decimal Margin
-        datetime2 LoadDate
-    }
-    class Dim_Date {
-        int DateKey PK
-        date FullDate
-        smallint CalendarYear
-        tinyint CalendarQuarter
-        tinyint MonthNumber
-        varchar MonthName
-        tinyint DayOfMonth
-        tinyint DayOfWeek
-        varchar DayName
-        tinyint WeekOfYear
-        bit IsWeekend
-        char YearMonth
-    }
-    class Dim_Customer {
-        int CustomerSK PK
-        nchar CustomerID
-        nvarchar CustomerName
-        nvarchar CustomerType
-        nvarchar Email
-        nvarchar Phone
-        nvarchar Address
-        nvarchar City
-        nvarchar State
-        nvarchar Country
-        date EffectiveStartDate
-        date EffectiveEndDate
-        bit IsCurrent
-        datetime2 LoadDate
-    }
-    class Dim_Product {
-        int ProductSK PK
-        int ProductID
-        nvarchar ProductCode
-        nvarchar ProductName
-        nvarchar Category
-        nvarchar Subcategory
-        nvarchar Brand
-        nvarchar UnitOfMeasure
-        decimal ListPrice
-        decimal StandardCost
-        date EffectiveStartDate
-        date EffectiveEndDate
-        bit IsCurrent
-        datetime2 LoadDate
-    }
-    class Dim_Employee {
-        int EmployeeSK PK
-        int EmployeeID
-        nvarchar EmployeeName
-        nvarchar JobTitle
-        nvarchar Department
-        date HireDate
-        bit IsActive
-        datetime2 LoadDate
-        datetime2 UpdateDate
-    }
-    class Dim_Supplier {
-        int SupplierSK PK
-        int SupplierID
-        nvarchar SupplierName
-        nvarchar Address
-        nvarchar City
-        nvarchar State
-        nvarchar Country
-        nvarchar Region
-        datetime2 LoadDate
-        datetime2 UpdateDate
-    }
+    class Fact_Sales
+    class Dim_Date
+    class Dim_Customer
+    class Dim_Product
+    class Dim_Employee
+    class Dim_Supplier
 
     Fact_Sales --> Dim_Date
     Fact_Sales --> Dim_Customer
@@ -275,72 +79,9 @@ Tablas intermedias donde el ETL deja las filas que ya existen en el DW; luego lo
 ```mermaid
 classDiagram
     direction LR
-    class staging_Sales {
-        int DateKey
-        int CustomerSK
-        int ProductSK
-        int EmployeeSK
-        int SupplierSK
-        nvarchar InvoiceNumber PK
-        int LineNumber PK
-        decimal Quantity
-        decimal UnitPrice
-        decimal DiscountAmount
-        decimal GrossAmount
-        decimal NetAmount
-        decimal TaxAmount
-        decimal TotalCost
-        datetime2 LoadDate
-    }
-    class staging_Customer {
-        int CustomerSK PK
-        nvarchar CustomerName
-        nvarchar CustomerType
-        nvarchar Email
-        nvarchar Phone
-        nvarchar Address
-        nvarchar City
-        nvarchar State
-        nvarchar Country
-        date EffectiveStartDate
-        date EffectiveEndDate
-        bit IsCurrent
-        datetime2 LoadDate
-    }
-    class staging_Product {
-        int ProductSK PK
-        nvarchar ProductCode
-        nvarchar ProductName
-        nvarchar Category
-        nvarchar Subcategory
-        nvarchar Brand
-        nvarchar UnitOfMeasure
-        decimal ListPrice
-        decimal StandardCost
-        date EffectiveStartDate
-        date EffectiveEndDate
-        bit IsCurrent
-        datetime2 LoadDate
-    }
-    class staging_Employee {
-        int EmployeeSK PK
-        nvarchar EmployeeName
-        nvarchar JobTitle
-        nvarchar Department
-        date HireDate
-        bit IsActive
-        datetime2 LoadDate
-        datetime2 UpdateDate
-    }
-    class staging_Supplier {
-        int SupplierSK PK
-        nvarchar SupplierName
-        nvarchar Address
-        nvarchar City
-        nvarchar State
-        nvarchar Country
-        nvarchar Region
-        datetime2 LoadDate
-        datetime2 UpdateDate
-    }
+    class staging_Sales
+    class staging_Customer
+    class staging_Product
+    class staging_Employee
+    class staging_Supplier
 ```
