@@ -1,7 +1,12 @@
 # MIA - V1E7 - 004 | Data Management and Business Intelligence
 
-Autores: *Cesar Raphael Farfan Morales*, *Pedro Luis Caricari Torrejon*, *Roberto Carlos Ascencio Andrade*<br/>
+Autores:
+- *Cesar Raphael Farfan Morales*
+- *Pedro Luis Caricari Torrejon*
+- *Roberto Carlos Ascencio Andrade*
+
 Profesor: *Juan Marcelo Claure Salinas*
+
 ## Recursos
 Software a utilizar en el curso
 
@@ -270,7 +275,7 @@ Tablas intermedias donde el ETL deja las filas que ya existen en el DW; luego lo
 ```mermaid
 classDiagram
     direction LR
-    class staging_Sales["staging.Sales"] {
+    class staging_Sales {
         int DateKey
         int CustomerSK
         int ProductSK
@@ -287,7 +292,7 @@ classDiagram
         decimal TotalCost
         datetime2 LoadDate
     }
-    class staging_Customer["staging.Customer"] {
+    class staging_Customer {
         int CustomerSK PK
         nvarchar CustomerName
         nvarchar CustomerType
@@ -302,7 +307,7 @@ classDiagram
         bit IsCurrent
         datetime2 LoadDate
     }
-    class staging_Product["staging.Product"] {
+    class staging_Product {
         int ProductSK PK
         nvarchar ProductCode
         nvarchar ProductName
@@ -317,7 +322,7 @@ classDiagram
         bit IsCurrent
         datetime2 LoadDate
     }
-    class staging_Employee["staging.Employee"] {
+    class staging_Employee {
         int EmployeeSK PK
         nvarchar EmployeeName
         nvarchar JobTitle
@@ -327,7 +332,7 @@ classDiagram
         datetime2 LoadDate
         datetime2 UpdateDate
     }
-    class staging_Supplier["staging.Supplier"] {
+    class staging_Supplier {
         int SupplierSK PK
         nvarchar SupplierName
         nvarchar Address
