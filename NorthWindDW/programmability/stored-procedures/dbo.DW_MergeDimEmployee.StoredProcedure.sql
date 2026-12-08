@@ -10,7 +10,7 @@ BEGIN
 	   ,[IsActive]     = se.[IsActive]
 	   ,[UpdateDate]   = SYSDATETIME()
 	FROM [dbo].[Dim_Employee]       de
-	INNER JOIN [staging].[employee] se ON (de.[EmployeeSK]=se.[EmployeeSK])
+	INNER JOIN [staging].[Employee] se ON (de.[EmployeeSK]=se.[EmployeeSK])
 END
 
 GO

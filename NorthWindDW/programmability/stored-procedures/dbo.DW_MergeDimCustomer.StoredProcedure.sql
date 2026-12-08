@@ -12,7 +12,7 @@ BEGIN
 	   ,[State]        = sc.[State]
 	   ,[Country]      = sc.[Country]
 	FROM [dbo].[Dim_Customer]       dc
-	INNER JOIN [staging].[customer] sc ON (dc.[CustomerSK]=sc.[CustomerSK])
+	INNER JOIN [staging].[Customer] sc ON (dc.[CustomerSK]=sc.[CustomerSK])
 END
 
 GO

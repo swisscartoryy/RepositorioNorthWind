@@ -16,7 +16,7 @@ BEGIN
 	   ,[TaxAmount]      = ss.[TaxAmount]
 	   ,[TotalCost]      = ss.[TotalCost]
 	FROM [dbo].[Fact_Sales]       fs
-	INNER JOIN [staging].[sales]  ss ON (fs.[InvoiceNumber]=ss.[InvoiceNumber]
+	INNER JOIN [staging].[Sales]  ss ON (fs.[InvoiceNumber]=ss.[InvoiceNumber]
 	                                 AND fs.[LineNumber]=ss.[LineNumber])
 END
 

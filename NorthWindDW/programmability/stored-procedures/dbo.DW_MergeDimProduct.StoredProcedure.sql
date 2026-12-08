@@ -12,7 +12,7 @@ BEGIN
 	   ,[ListPrice]     = sp.[ListPrice]
 	   ,[StandardCost]  = sp.[StandardCost]
 	FROM [dbo].[Dim_Product]       dp
-	INNER JOIN [staging].[product] sp ON (dp.[ProductSK]=sp.[ProductSK])
+	INNER JOIN [staging].[Product] sp ON (dp.[ProductSK]=sp.[ProductSK])
 END
 
 GO
