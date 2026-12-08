@@ -9,7 +9,7 @@
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="16394"
-  DTS:ObjectName="Package1"
+  DTS:ObjectName="FactSales"
   DTS:PackageType="5"
   DTS:VersionBuild="8"
   DTS:VersionGUID="{2E4CF1F0-6BBD-4A48-B32C-F4846A457B7B}">
