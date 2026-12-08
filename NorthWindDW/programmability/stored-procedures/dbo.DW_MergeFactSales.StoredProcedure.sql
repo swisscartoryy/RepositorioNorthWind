@@ -7,7 +7,7 @@ BEGIN
 	   ,[CustomerSK]     = ss.[CustomerSK]
 	   ,[ProductSK]      = ss.[ProductSK]
 	   ,[EmployeeSK]     = ss.[EmployeeSK]
-	   ,[BranchSK]       = ss.[BranchSK]
+	   ,[SupplierSK]     = ss.[SupplierSK]
 	   ,[Quantity]       = ss.[Quantity]
 	   ,[UnitPrice]      = ss.[UnitPrice]
 	   ,[DiscountAmount] = ss.[DiscountAmount]

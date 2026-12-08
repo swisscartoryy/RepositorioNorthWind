@@ -16,7 +16,7 @@ BEGIN
         EXEC dbo.DW_MergeDimProduct;
 
         EXEC dbo.DW_MergeDimEmployee;
-        EXEC dbo.DW_MergeDimBranch;
+        EXEC dbo.DW_MergeDimSupplier;
 
         EXEC dbo.DW_MergeFactSales;
 

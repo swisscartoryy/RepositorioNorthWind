@@ -3,7 +3,7 @@
 	[CustomerSK] [int] NOT NULL,
 	[ProductSK] [int] NOT NULL,
 	[EmployeeSK] [int] NOT NULL,
-	[BranchSK] [int] NOT NULL,
+	[SupplierSK] [int] NOT NULL,
 	[InvoiceNumber] [nvarchar](30) NOT NULL,
 	[LineNumber] [int] NOT NULL,
 	[Quantity] [decimal](18, 2) NOT NULL,

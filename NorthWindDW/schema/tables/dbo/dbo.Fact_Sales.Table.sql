@@ -4,7 +4,7 @@
 	[CustomerSK] [int] NOT NULL,
 	[ProductSK] [int] NOT NULL,
 	[EmployeeSK] [int] NOT NULL,
-	[BranchSK] [int] NOT NULL,
+	[SupplierSK] [int] NOT NULL,
 	[InvoiceNumber] [nvarchar](30) NOT NULL,
 	[LineNumber] [int] NOT NULL,
 	[Quantity] [decimal](18, 2) NOT NULL,
@@ -35,10 +35,10 @@ ALTER TABLE [dbo].[Fact_Sales] ADD  DEFAULT ((0)) FOR [TotalCost]
 GO
 ALTER TABLE [dbo].[Fact_Sales] ADD  DEFAULT (sysdatetime()) FOR [LoadDate]
 GO
-ALTER TABLE [dbo].[Fact_Sales]  WITH CHECK ADD  CONSTRAINT [FK_Fact_Sales_Branch] FOREIGN KEY([BranchSK])
-REFERENCES [dbo].[Dim_Branch] ([BranchSK])
+ALTER TABLE [dbo].[Fact_Sales]  WITH CHECK ADD  CONSTRAINT [FK_Fact_Sales_Supplier] FOREIGN KEY([SupplierSK])
+REFERENCES [dbo].[Dim_Supplier] ([SupplierSK])
 GO
-ALTER TABLE [dbo].[Fact_Sales] CHECK CONSTRAINT [FK_Fact_Sales_Branch]
+ALTER TABLE [dbo].[Fact_Sales] CHECK CONSTRAINT [FK_Fact_Sales_Supplier]
 GO
 ALTER TABLE [dbo].[Fact_Sales]  WITH CHECK ADD  CONSTRAINT [FK_Fact_Sales_Customer] FOREIGN KEY([CustomerSK])
 REFERENCES [dbo].[Dim_Customer] ([CustomerSK])
